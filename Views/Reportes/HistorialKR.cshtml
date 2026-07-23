@@ -1,0 +1,154 @@
+﻿@model YuraExtra.ViewModels.AprobadosRHViewModel;
+
+
+@{
+    ViewData["Title"] = "Historial Tiempo Extra";
+}
+
+
+<div class="card">
+
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Historial Tiempo Extra - Gerante Coreano </h3>
+        </div>
+    </div>
+
+
+    <form method="get">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>Fecha Inicio</label>
+
+                    <input type="date" name="FechaInicio" value="@Model.FechaInicio?.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+                </div>
+
+                <div class="col-md-3">
+                    <label>Fecha Inicio</label>
+
+                    <input type="date" name="FechaFin" value="@Model.FechaFin?.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+                </div>
+
+                
+
+                <div class="col-md-2">
+
+                    <label>&nbsp;</label>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-block">
+
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+    <div class="row mx-auto" style="width: 500px;">
+
+        <div class="col-md-6">
+
+            <div class="small-box bg-success">
+
+                <div class="inner">
+                    <h3>@Model.TotalRegistros</h3>
+                    <p>Registros Aprobados</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="small-box bg-info">
+
+                <div class="inner">
+                    <h3>@Model.TotalHoras</h3>
+                    <p>Total Horas Aprobadas</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="mb-3 ml-2">
+        <a asp-action="ExportarExcel"
+           asp-route-fechaInicio="@Model.FechaInicio?.ToString("yyyy-MM-dd")"
+           asp-route-fechaFin="@Model.FechaFin?.ToString("yyyy-MM-dd")"
+           asp-route-departamentoId="@Model.DepartamentoId"
+           class="btn btn-success">
+            <i class="fas fa-file-excel">
+                Exportar Excel
+            </i>
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>No Emp</th>
+                <th>Empleado</th>
+                <th>Fecha</th>
+                <th>Horas</th>
+                <th>Departamento</th>
+                <th>Planta</th>
+                <th>Área</th>
+                <th>Turno</th>
+                <th>Gerente MX</th>
+                <th>Gerente KR</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model.Registros)
+            {
+                <tr>
+
+                    <td>@item.NumeroEmpleado</td>
+
+                    <td>@item.NombreEmpleado</td>
+
+                    <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Horas</td>
+
+
+
+                    <td>@item.DepartamentoEmpleado?.Nombre</td>
+                    <td>@item.Planta</td>
+                    <td>@item.Area</td>
+
+                    <td>@item.Turno</td>
+
+                    <td>@item.GerenteMX?.NombreCompleto</td>
+                    <td>@item.GerenteKR?.NombreCompleto</td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+
+

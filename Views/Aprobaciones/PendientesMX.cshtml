@@ -1,0 +1,154 @@
+﻿@model IEnumerable<YuraExtra.Models.TiempoExtra>
+
+@{
+    ViewData["Title"] = "Pendientes MX";
+}
+<div class="card">
+    
+    <form method="post" class="ml-3 mt-3">
+        <div class="card-header">
+            <div class="d-flex align-items-center">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-danger">
+                    Regresar
+                </a>
+
+                <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Pendientes Gerencia Mexicana </h3>
+            </div>
+        </div>
+
+        <div class="ml-3 mt-3">
+            <button type="submit"
+                    asp-controller="Aprobaciones"
+                    asp-action="AprobarTodoMX"
+                    class="btn btn-info"
+                    onclick="event.preventDefault();
+                 confirmarAprobarTodo(this.form, this);">
+
+                Aprobar Todo
+
+            </button>
+
+            <button type="submit"
+                    asp-controller="Aprobaciones"
+                    asp-action="AprobarSeleccionadosMX"
+                    class="btn btn-success"
+                    onclick="event.preventDefault();
+                 confirmarAprobarSeleccionados(this.form, this);">
+
+                Aprobar Seleccionados
+
+            </button>
+
+            <button type="submit"
+                    asp-controller="Aprobaciones"
+                    asp-action="RechazarSeleccionadosMX"
+                    class="btn btn-danger"
+                    onclick="event.preventDefault();
+                 confirmarRechazarSeleccionados(this.form, this);">
+
+                Rechazar Seleccionados
+
+            </button>
+        </div>
+        <div class="ml-3 mt-3 mb-2">
+            <p class="font-weight-bold">Seleccionados: <span id="contadorSeleccionados">0</span> </p>
+            
+        </div>
+
+        <table class="table table-bordered table-striped mx-auto" style="width: 1200px;">
+            <thead>
+                <tr>
+                    <th>No. Empleado</th>
+                    <th>Nombre Completo</th>
+                    <th>Fecha</th>
+                    <th>Horas</th>
+                    <th>Departamento Aprobador</th>
+                    <th>Departamento Empleado</th>
+                    <th>Area</th>
+                    <th>
+                        Seleccionar Todo
+                        <input type="checkbox" id="checkAll" />
+                    </th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NumeroEmpleado</td>
+                        <td>@item.NombreEmpleado</td>
+                        <td>@item.Fecha.ToShortDateString()</td>
+                        <td>@item.Horas</td>
+                        <td>@item.Departamento?.Nombre</td>
+                        <td>@item.DepartamentoEmpleado?.Nombre</td>
+                        <td>@item.Area</td>
+                        <td>
+                            <input type="checkbox"
+                                   class="checkItem"
+                                   name="ids"
+                                   value="@item.Id" />
+                        </td>
+                        <td>
+                            <a asp-action="DetalleMX"
+                               asp-route-id="@item.Id"
+                               class="btn btn-info btn-sm">
+                                Ver
+                            </a>
+                        </td>
+                    </tr>
+
+                }
+            </tbody>
+        </table>
+    </form>
+    
+</div>
+
+
+@section Scripts
+{
+    <script>
+
+        const checkAll =
+            document.getElementById('checkAll');
+
+        const contador =
+            document.getElementById('contadorSeleccionados');
+
+        function actualizarContador()
+        {
+            const seleccionados =
+                document.querySelectorAll(
+                    '.checkItem:checked'
+                ).length;
+
+            contador.innerText =
+                seleccionados;
+        }
+
+        checkAll.addEventListener('change', function ()
+        {
+            document.querySelectorAll('.checkItem')
+                .forEach(c =>
+                {
+                    c.checked = this.checked;
+                });
+
+            actualizarContador();
+        });
+
+        document.querySelectorAll('.checkItem')
+            .forEach(c =>
+            {
+                c.addEventListener(
+                    'change',
+                    actualizarContador
+                );
+            });
+
+    </script>
+}

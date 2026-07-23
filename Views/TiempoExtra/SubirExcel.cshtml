@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Subir Excel";
+}
+
+@if(TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="card">
+    <div class="card-title ml-3 mt-3">
+        <h2 class="card-text font-weight-bold">
+            Subir Archivo de Excel Tiempo Extra
+        </h2>
+        
+       
+    </div>
+
+    <form asp-action="SubirExcel"
+          method="post"
+          enctype="multipart/form-data"
+          onsubmit="event.preventDefault();
+                confirmarEnvioArchivo(this);">
+
+            <div class="card-body">
+                <div class="form-group">
+                    <label> Archivo Excel: </label>
+                    <input type="file"
+                        name="archivo"
+                       class="form-control ml-3 mb-3" />
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+                <button type="submit"
+                        class="btn btn-success" onclick="return confirmar">
+                        Subir Archivo
+                </button>
+            </div>
+
+    </form>
+
+    <div class="alert alert-light ml-3 mt-3 mr-3">
+
+        <h5>
+            <i class="icon fas fa-info-circle"></i>
+            Instrucciones
+        </h5>
+
+        <p>
+            Este apartado está destinado exclusivamente para la carga de archivos de tiempo extra.
+            Los registros importados serán enviados automáticamente a la bandeja de revisión de tu
+            Gerente Mexicano y posteriormente a tu Gerente Coreano para su autorización.
+        </p>
+
+        <ol>
+            <li>
+                Selecciona el archivo de Excel que contiene los registros de tiempo extra.
+            </li>
+            <li>
+                Verifica que la información corresponda a tu departamento y que los datos sean correctos.
+            </li>
+            <li>
+                Haz clic en <strong>"Subir Archivo"</strong> para realizar la carga al sistema.
+            </li>
+            <li>
+                Una vez procesado, los registros quedarán disponibles para su revisión y aprobación.
+            </li>
+        </ol>
+
+        <p>
+            <strong>Importante:</strong> La información cargada será procesada tal como aparece en el archivo.
+            Verifica cuidadosamente los datos antes de enviarlos para evitar errores o rechazos durante el proceso de autorización.
+        </p>
+
+    </div>
+</div>

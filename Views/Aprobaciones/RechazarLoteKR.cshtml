@@ -1,0 +1,45 @@
+﻿@model YuraExtra.ViewModels.RechazoViewModel
+
+@{
+    ViewData["Title"] = "Rechazar Lote KR";
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Rechazar Lote Tiempo Extra </h3>
+        </div>
+    </div>
+
+    <form asp-action="RechazarLoteKR">
+        <div class="card-body">
+            <input type="hidden" asp-for="Id"/>
+            <div class="form-group">
+                <label asp-for="Motivo">
+                    Motivo del rechazo
+                </label>
+
+                <textarea asp-for="Motivo"
+                    class="form-control rows" rows="5">
+                </textarea>
+
+                <span asp-validation-for="Motivo" class="text-danger"> 
+                </span>
+
+                
+            </div>
+        </div>
+        <div class="card-footer">
+            <button type="submit" class="btn btn-danger">Rechazar lote</button>
+            <a asp-action="PendientesKR" class="btn btn-primary">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

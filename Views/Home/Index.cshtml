@@ -1,0 +1,75 @@
+﻿@model YuraExtra.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="card">
+    <div class="card-header">
+    <h3 class="card-title"> YURA - EXTRA PORTAL </h3>
+</div>
+
+<div class="row mx-auto mt-3" style="width:1200px;">
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-info">
+
+            <div class="inner">
+                <h3>@Model.PendienteMX</h3>
+                <p>Pendientes MX</p>
+            </div>
+
+            <div class="icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-success">
+
+            <div class="inner">
+                <a asp-controller="Aprobaciones"
+                    asp-action="PendientesKR">
+                <h3>@Model.PendienteKr</h3>
+                <p>Pendientes KR</p>
+                </a>
+            </div>
+
+            <div class="icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-6">
+
+        <div class="small-box bg-warning">
+
+            <div class="inner">
+                <a asp-controller="Aprobaciones"
+                    asp-action="Rechazados">
+                
+                <h3>@Model.Rechazados</h3>
+                <p>Rechazados</p>
+                </a>
+            </div>
+
+            <div class="icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+    
+
+</div>
+</div>

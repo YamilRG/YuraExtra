@@ -1,0 +1,50 @@
+﻿@model IEnumerable<YuraExtra.Models.TiempoExtra>
+
+@{
+    ViewData["Title"] = "Tiempo Extra Rechazado";
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Tiempo Extra Rechazado </h3>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>N° de Empleado</th>
+                    <th>Nombre Empleado</th>
+                    <th>Departamento</th>
+                    <th>Fecha</th>
+                    <th>Horas</th>
+                    <th>Estado</th>
+                    <th>Motivo</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.NumeroEmpleado</td>
+                        <td>@item.NombreEmpleado</td>
+                        <td>@item.Departamento?.Nombre</td>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Horas</td>
+                        <td>@item.Estado</td>
+                        <td>@item.ComentarioRechazo</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

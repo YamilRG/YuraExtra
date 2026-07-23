@@ -1,0 +1,45 @@
+﻿@model IEnumerable<YuraExtra.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            Usuarios
+        </h3>
+
+        <div class="card-tools">
+            <a asp-action="Create" class="btn btn-primary">
+                Nuevo Usuario
+            </a>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Empleado</th>
+                    <th>Correo</th>
+                    <th>Departamento</th>
+                </tr>
+            </thead>
+            <tbody>
+                    @foreach (var item in Model)
+                    {
+                <tr>
+                        <td>@item.NombreCompleto</td>
+                        <td>@item.NumeroEmpleado</td>
+                        <td>@item.Email</td>
+                        <td>@item.Departamento?.Nombre</td>
+                </tr>
+                    }
+                
+            </tbody>
+        </table>
+    </div>
+</div>

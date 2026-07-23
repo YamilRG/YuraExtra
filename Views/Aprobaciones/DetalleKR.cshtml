@@ -1,0 +1,106 @@
+﻿@model YuraExtra.Models.TiempoExtra
+
+@{
+    ViewData["Title"] = "Detalle Tiempo Extra KR";
+}
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+        
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Detalle Tiempo Extra </h3>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <th>NumeroEmpelado</th>
+                <td>@Model.NumeroEmpleado</td>
+            </tr>
+
+            <tr>
+                <th>Nombre</th>
+                <td>@Model.NombreEmpleado</td>
+            </tr>
+
+            <tr>
+                <th>Fecha</th>
+                <td>@Model.Fecha</td>
+            </tr>
+
+            <tr>
+                <th>Horas</th>
+                <td>@Model.Horas</td>
+            </tr>
+
+            <tr>
+                <th>Planta</th>
+                <td>@Model.Planta</td>
+            </tr>
+
+            <tr>
+                <th>Departamento</th>
+                <td>@Model.Departamento.Nombre</td>
+            </tr>
+
+            <tr>
+                <th>Área</th>
+                <td>@Model.Area</td>
+            </tr>
+
+            <tr>
+                <th>Sub-Área</th>
+                <td>@Model.SubArea</td>
+            </tr>
+
+            <tr>
+                <th>Clasificacion</th>
+                <td>@Model.Clasificacion</td>
+            </tr>
+
+            <tr>
+                <th>Responsable de Solicitud</th>
+                <td>@Model.UsuarioCarga?.NombreCompleto</td>
+            </tr>
+
+            <tr>
+                <th>Fecha Registro</th>
+                <td>@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+
+        </table>
+    </div>
+
+    <div class="card-footer">
+        <!-- Boton Aprobar  -->
+        <a asp-action="AprobarKR"
+           asp-route-id="@Model.Id"
+           class="btn btn-success">
+            Aprobar
+        </a>
+
+        <!-- Boton Rechazar  -->
+        <a asp-action="RechazarKR"
+           asp-route-id="@Model.Id"
+           class="btn btn-danger">
+
+            Rechazar
+
+        </a>
+
+        <!-- Boton Regresar  -->
+        <a asp-action="PendientesKR"
+           class="btn btn-secondary">
+
+            Regresar
+
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<YuraExtra.Models.TiempoExtra>
+
+
+
+@{
+    ViewData["Title"] = "Detalle del Lote";
+}
+
+<div class="card">
+    
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Aprobaciones"
+               asp-action="PendientesKR"
+                class="btn btn-danger"
+                >
+                Regresar
+            </a>
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center;">
+                Detalle del Lote
+            </h3>
+        </div>
+        
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th>No Empleado</th>
+                    <th>Nombre</th>
+                    <th>Departamento</th>
+                    <th>Fecha</th>
+                    <th>Horas</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.NumeroEmpleado</td>
+
+                        <td>@item.NombreEmpleado</td>
+
+                        <td>
+                            @item.DepartamentoEmpleado?.Nombre
+                        </td>
+
+                        <td>
+                            @item.Fecha.ToString("dd/MM/yyyy")
+                        </td>
+
+                        <td>
+                            @item.Horas
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

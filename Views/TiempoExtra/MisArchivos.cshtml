@@ -1,0 +1,186 @@
+﻿@model IEnumerable<YuraExtra.Models.MisArchivosViewModel>
+
+@{
+    ViewData["Title"] = "Mis Archivos";
+}
+
+<div class="card-header">
+    <div class="d-flex align-items-center">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-danger">
+            Regresar
+        </a>
+
+        <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Mis Archivos | Lotes Tiempo Extra </h3>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Lote | Archivo</th>
+                    <th>Fecha de Carga</th>
+                    <th>Registros</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.FechaCarga.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.TotalRegistros</td>
+                        <td>@item.Estado</td>
+                        <td>
+                            @if(item.Estado == EstadoTiempoExtra.PendienteMX)
+                            {
+                                <form asp-action="EliminarLote"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm btnEliminar"
+                                            data-departamento="@item.Departamento"
+                                            data-lote="@item.Id"
+                                            data-fecha="@item.FechaCarga.ToString("dd/MM/yyyy HH:mm")"
+                                            data-registros="@item.TotalRegistros"
+                                            data-empleados="@item.TotalEmpleados"
+                                            data-horas="@item.TotalHoras.ToString("N2")">
+
+                                        Eliminar
+
+                                    </button>
+
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="badge badge-success">En Proceso... </span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+
+            document.querySelectorAll(".btnEliminar").forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            const form = this.closest("form");
+
+            Swal.fire({
+
+                title: `¿Eliminar Lote #${this.dataset.lote}?`,
+
+                html: `
+                    <div style="text-align:left;font-size:15px">
+
+                        <table style="width:100%">
+
+                            <tr>
+                                <td><b>📁 Lote:</b></td>
+                                <td>#${this.dataset.lote}</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>📅 Fecha:</b></td>
+                                <td>${this.dataset.fecha}</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>🏢 Departamento:</b></td>
+                                <td>${this.dataset.departamento}</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>👥 Empleados:</b></td>
+                                <td>${this.dataset.empleados}</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>📄 Registros:</b></td>
+                                <td>${this.dataset.registros}</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>⏱ Horas:</b></td>
+                                <td>${this.dataset.horas}</td>
+                            </tr>
+
+                        </table>
+
+                        <hr>
+
+                        <p style="color:#dc3545;font-weight:bold;text-align:center">
+
+                            Esta acción eliminará permanentemente
+                            todo el archivo y sus registros.
+
+                        </p>
+
+                    </div>
+                `,
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonColor: "#dc3545",
+
+                cancelButtonColor: "#6c757d",
+
+                confirmButtonText: '<i class="fas fa-trash"></i> Sí, eliminar',
+
+                cancelButtonText: "Cancelar"
+
+            }).then((result) => {
+
+                if(result.isConfirmed){
+
+                    form.submit();
+
+                }
+
+            });
+
+        });
+
+    });
+
+</script>
+@if (TempData["Success"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: 'Correcto',
+            text: '@TempData["Success"]'
+        });
+    </script>
+}
+@if (TempData["Error"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: '@TempData["Error"]'
+        });
+    </script>
+}

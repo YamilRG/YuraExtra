@@ -1,0 +1,110 @@
+﻿@model IEnumerable<YuraExtra.Models.ResumenLoteKRViewModel>
+
+@{
+    ViewData["Title"] = "Pendientes KR";
+}
+
+<div class="card">
+
+    <div class="card-header">
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Pendientes por aprobacion Coreana </h3>
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead>
+                <tr>
+                    <th># Archivo</th>
+                    <th>Fecha Carga</th>
+                    <th>Cargado Por</th>
+                    <th>Aprobado Por</th>
+                    <th>Empleados</th>
+                    <th>Horas Totales</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td>@item.LoteId</td>
+
+                        <td>
+                            @item.FechaCarga.ToString("dd/MM/yyyy HH:mm")
+                        </td>
+
+                        <td>
+                            @item.UsuarioCarga
+                        </td>
+                        <td>
+                            @item.GerenteMX
+                        </td>
+                        <td>
+                            @item.TotalEmpleados
+                        </td>
+
+                        <td>
+                            @item.TotalHoras.ToString("N2")
+                        </td>
+
+                        <td>
+
+                            <a href="#"
+                               class="btn btn-success btn-sm"
+                               data-lote="@item.LoteId"
+                               data-fecha="@item.FechaCarga.ToString("dd/MM/yyyy HH:mm")"
+                               data-departamento="@item.Departamento"
+                               data-empleados="@item.TotalEmpleados"
+                               data-horas="@item.TotalHoras.ToString("N2")"
+                               data-usuario="@item.UsuarioCarga"
+                               data-gerentemx="@item.GerenteMX"
+                               onclick="confirmarAprobacionLote(
+                                  '@Url.Action("AprobarLoteKR", "Aprobaciones", new { id = item.LoteId })',
+                                  this)">
+
+                                <i class="fas fa-check-circle"></i>
+
+                                Aprobar
+
+                            </a>
+                            <a asp-action="RechazarLoteKR"
+                                   asp-route-id="@item.LoteId"
+                                   class="btn btn-danger btn-sm ml-3">
+
+                                Rechazar
+
+                            </a>
+                            <a asp-action="DetalleLoteKR"
+                               asp-route-id="@item.LoteId"
+                               class="btn btn-info btn-sm ml-3">
+
+                                Ver
+
+                            </a>
+
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

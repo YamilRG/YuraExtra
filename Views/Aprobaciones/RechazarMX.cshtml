@@ -1,0 +1,72 @@
+﻿@model YuraExtra.ViewModels.RechazoViewModel
+
+@{
+    ViewData["Title"] = "Rechazar Tiempo Extra";
+}
+
+<div class="card">
+
+    <div class="card-header">
+
+        <div class="d-flex align-items-center">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-danger">
+                Regresar
+            </a>
+        
+            <h3 class="card-title ml-5 w-auto" style="font-size: 25px; text-align: center; font-weight: bold;">Motivo de Rechazo </h3>
+        </div>
+
+    </div>
+
+    <form asp-action="RechazarMX">
+
+        <input asp-for="Id" type="hidden" />
+
+        <div class="card-body">
+
+            <div class="form-group">
+
+                <label asp-for="Motivo"></label>
+
+                <textarea asp-for="Motivo"
+                          rows="5"
+                          class="form-control">
+                </textarea>
+
+                <span asp-validation-for="Motivo"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+
+            <button type="submit"
+                    class="btn btn-danger">
+
+                Rechazar
+
+            </button>
+
+            <a asp-action="PendientesMX"
+               class="btn btn-secondary">
+
+                Cancelar
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

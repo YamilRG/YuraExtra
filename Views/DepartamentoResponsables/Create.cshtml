@@ -1,0 +1,64 @@
+﻿@model YuraExtra.Models.DepartamentoResponsable;
+
+@{
+    ViewData["Title"] = "Asignar Departamento";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">
+            Asignar Departamentos
+        </h2>
+    </div>
+
+    <form asp-action="Create">
+        <div class="card-body">
+            <div class="form-group">
+                <label>Departamento: </label>
+                <select asp-for="DepartamentoId"
+                        asp-items="ViewBag.Departamentos"
+                        class="form-control">
+                        <option value="">
+                            - Seleccionar -
+                        </option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Usuario: </label>
+                <select asp-for="UsuarioId"
+                        asp-items="ViewBag.Usuarios"
+                        class="form-control">
+                    <option value="">
+                        - Seleccionar -
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label> Tipo de Responsable: </label>
+                <select asp-for="TipoResponsable"
+                        class="form-control">
+                        <option value="">
+                            Seleccionar
+                        </option>
+
+                        <option value="GerenteMX">
+                            GerenteMX
+                        </option>
+
+                        <option value="GerenteKR">
+                            GerenteKR
+                        </option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+        </div>
+    </form>
+</div>
